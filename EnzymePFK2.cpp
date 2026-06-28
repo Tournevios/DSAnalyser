@@ -6,6 +6,7 @@
  */
 
 #include "EnzymePFK2.h"
+#include <cmath>
 
 EnzymePFK2::EnzymePFK2(char * name):CyclicAttractor(name) {
 	// TODO Auto-generated constructor stub
@@ -46,7 +47,6 @@ EnzymePFK2::EnzymePFK2(double * myParam,char * name) : CyclicAttractor(3,9,myPar
 
 EnzymePFK2::~EnzymePFK2() {
 	// TODO Auto-generated destructor stub
-	initDefault();
 }
 
 void EnzymePFK2::resetFather(double coordinates[]){
@@ -62,7 +62,7 @@ void EnzymePFK2::compute(double coordinates[], int nbCompute){
 	for(int i=0; i < nbCompute; i++){
 		tmpCoordinates[0] += (deltaT * (param[5]-param[8]));
 		tmpCoordinates[1] += (deltaT * (param[7] *(param[8] - param[4] * coordinates[1])));
-		if(not(finite(tmpCoordinates[0])) or not(finite(tmpCoordinates[1])) or not(finite(tmpCoordinates[2]))) break;
+		if(not(std::isfinite(tmpCoordinates[0])) or not(std::isfinite(tmpCoordinates[1])) or not(std::isfinite(tmpCoordinates[2]))) break;
 		//if((tmpCoordinates[0] > radius[0]) or (tmpCoordinates[1] > radius[1]) or (tmpCoordinates[2] > radius[2])) break;
 		coordinates[0] = tmpCoordinates[0];
 		coordinates[1] = tmpCoordinates[1];

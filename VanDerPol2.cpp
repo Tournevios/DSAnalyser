@@ -6,6 +6,7 @@
  */
 
 #include "VanDerPol2.h"
+#include <cmath>
 
 VanDerPol2::VanDerPol2(): CyclicAttractor("VanDerPol2") {
 	// TODO Auto-generated constructor stub
@@ -84,10 +85,10 @@ void VanDerPol2::compute(double coordinates[], int nbCompute){
 		/*tmpCoordinates[0] += (deltaT * (coordinates[1]-3*coordinates[0] + 0.75 * pow(coordinates[0],3.0)-0.25 * coordinates[0] * pow(coordinates[1],2.0)));
 		tmpCoordinates[1] += (deltaT * -(coordinates[0] -3*coordinates[1] + 2.25 * pow(coordinates[0],2.0)*coordinates[1] - pow(coordinates[1],3.0)/12.0));*/
 
-		//if(!finite(tmpCoordinates[0]) or !finite(tmpCoordinates[1])) return;
+		//if(!std::isfinite(tmpCoordinates[0]) or !std::isfinite(tmpCoordinates[1])) return;
 		coordinates[0] = tmpCoordinates[0];
 		coordinates[1] = tmpCoordinates[1];
-		if(!finite(coordinates[0]) or !finite(coordinates[1])) return;
+		if(!std::isfinite(coordinates[0]) or !std::isfinite(coordinates[1])) return;
 	}
 
 }

@@ -40,7 +40,7 @@ using namespace std;
 
 CyclicAttractor * cyclicAttractor;
 DSGrid * dsGrid;
-int nbPoints, numberOfIterations, gridSimulationSelector, dynamicalSystem, paramIso[5], simPortraitParam, gridWidth, gridHeight, gridNbCompute, gridSteps, simGridNbIterations, indexOfParameterToIterate;
+int nbPoints, numberOfIterations, gridSimulationSelector, dynamicalSystem, paramIso[6], simPortraitParam, gridWidth, gridHeight, gridNbCompute, gridSteps, simGridNbIterations, indexOfParameterToIterate;
 char name[255], iterationName[255];
 double radius, deltaT, paramPortrait, simGridStimulationStrength, parameterMinValue, parameterMaxValue, parameterStepValue;
 double myParam[255], simPPhiParam[3], simPXYParam[4], simPParam[2], coorOneTrajectory[255], window[255];
@@ -81,8 +81,8 @@ void initDefault(){
 	simPXYParam[3] = 100;	// Nb of points per dimension (determin the step within consecutive perturbations)
 
 	coorOneTrajectory[0] = 10;	// Sim Trajectory X
-	coorOneTrajectory[0] = 10;	// Sim Trajectory Y
-	coorOneTrajectory[0] = 0;	// Sim Trajectory Z
+	coorOneTrajectory[1] = 10;	// Sim Trajectory Y
+	coorOneTrajectory[2] = 0;	// Sim Trajectory Z
 
 	simPParam[0] = 20;		// Nb of points to extract and to test for the sensitivity
 	simPParam[1] = 10;		// RMax (radius of the circle)
@@ -234,7 +234,7 @@ for (int j = 1; j < argc; j++){
 				j=j+2;
         }
         else if(strcmp(argv[j],"-w") == 0 || strcmp(argv[j],"--window") == 0)   {
-        	int nbParam = atof(argv[j+1]);
+        	int nbParam = atoi(argv[j+1]);
         	windowPulling = true;
 			// L'element qui suit est le nombre de parametres dans la liste
 			for(int i = 0; i < nbParam;i++) window[i] = atof(argv[j+2+i]);

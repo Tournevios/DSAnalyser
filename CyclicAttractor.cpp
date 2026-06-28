@@ -239,7 +239,7 @@ void CyclicAttractor::tracerPortraitWithoutCalculusOfAttractor(double deltaT, in
 				point.x = coordinates[0];
 				point.y = coordinates[1];
 				point.z = coordinates[2];
-				if(not finite(point.x) or not finite(point.y) or not finite(point.z)){
+				if(not std::isfinite(point.x) or not std::isfinite(point.y) or not std::isfinite(point.z)){
 					out.close();
 					exit;
 				}
@@ -249,7 +249,7 @@ void CyclicAttractor::tracerPortraitWithoutCalculusOfAttractor(double deltaT, in
 					point.x = coordinates[0];
 					point.y = coordinates[1];
 					point.z = coordinates[2];
-					if(not finite(point.x) or not finite(point.y) or not finite(point.z)){
+					if(not std::isfinite(point.x) or not std::isfinite(point.y) or not std::isfinite(point.z)){
 						out.close();
 						exit;
 					}
@@ -305,7 +305,7 @@ void CyclicAttractor::tracerPortraitPhase(double deltaT, int numberOfIteration, 
 			point.y = coordinates[1];
 			point.z = coordinates[2];
 			//phase = phaseOf(&point,0);
-			if(not finite(point.x) or not finite(point.y) or not finite(point.z)){
+			if(not std::isfinite(point.x) or not std::isfinite(point.y) or not std::isfinite(point.z)){
 				out.close();
 				exit;
 			}
@@ -317,7 +317,7 @@ void CyclicAttractor::tracerPortraitPhase(double deltaT, int numberOfIteration, 
 				point.x = coordinates[0];
 				point.y = coordinates[1];
 				point.z = coordinates[2];
-				if(not finite(point.x) or not finite(point.y) or not finite(point.z)){
+				if(not std::isfinite(point.x) or not std::isfinite(point.y) or not std::isfinite(point.z)){
 					out.close();
 					exit;
 				}
@@ -1454,7 +1454,7 @@ double CyclicAttractor::phaseOf(point3D * p3d, int numberMaxOfIsoPoints){
 	p3d->k = 0;
 	while(not(found) and (i < numberOfIterations)){
 		j=0;
-		if(!finite(point[0]) or !finite(point[1]) or !finite(point[2])) return -1;
+		if(!std::isfinite(point[0]) or !std::isfinite(point[1]) or !std::isfinite(point[2])) return -1;
 		tmpPoint3D.x = point[0];
 		tmpPoint3D.y = point[1];
 		tmpPoint3D.z = point[2];
@@ -1551,7 +1551,7 @@ int CyclicAttractor::inPhaseWith(point3D * p3d, int numberMaxOfIsoPoints, int* t
 	int timeToAttractor=0;
 	while(not(found) and (i < numberOfIterations)){
 		j=0;
-		if(!finite(point[0]) or !finite(point[1]) or !finite(point[2])) return -1;
+		if(!std::isfinite(point[0]) or !std::isfinite(point[1]) or !std::isfinite(point[2])) return -1;
 		if(point[0]> 5 * radius[0] or point[1]> 5 * radius[1] or point[2] > 5 * radius[2]) return -1;
 		tmpPoint3D.x = point[0];
 		tmpPoint3D.y = point[1];
