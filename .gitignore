@@ -1,0 +1,13 @@
+# Compiled object files
+*.o
+*.d
+
+# Executables
+Debug/DSAnalyser
+Release/DSAnalyser
+
+# Build directories outputs (keep makefiles)
+Debug/*.o
+Debug/*.d
+Release/*.o
+Release/*.d
