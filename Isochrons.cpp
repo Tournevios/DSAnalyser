@@ -73,7 +73,7 @@ bool Isochrons::addPoint(point3D * p3D){
 void Isochrons::saveAll(){
 	ofstream out(fpaths, ios::app);
 	while(points.size() > 0){
-		out << points[points.size()-1]->x << "\t" << points[points.size()-1]->y << "\t" << points[points.size()-1]->z << "\t" << points[points.size()-1]->angle << "\t" << points[points.size()-1]->norme << "\t" << "\t" << points[points.size()-1]->phase << "\t" << points[points.size()-1]->k << "\n";
+		out << points[points.size()-1]->x << "\t" << points[points.size()-1]->y << "\t" << points[points.size()-1]->z << "\t" << points[points.size()-1]->angle << "\t" << points[points.size()-1]->norme << "\t" << points[points.size()-1]->phase << "\t" << points[points.size()-1]->k << "\n";
 		delete points[points.size()-1];
 		points.pop_back();
 		nbSavedPoints++;

@@ -18,7 +18,8 @@ SmartPencil::SmartPencil() {
 }
 
 SmartPencil::~SmartPencil() {
-	// TODO Auto-generated destructor stub
+	delete secondPencil;
+	delete mtRand;
 }
 
 void SmartPencil::initialize(CyclicAttractor* cyclicAttractor, Isochrons * isochrons){

@@ -6,6 +6,7 @@
  */
 
 #include "Lorenz.h"
+#include <cmath>
 
 Lorenz::Lorenz(double * myParam,char * name) : CyclicAttractor(3,3,myParam,name) {
 	// TODO Auto-generated constructor stub
@@ -87,7 +88,7 @@ void Lorenz::compute(double * coordinates, int nbCompute){
 		coordinates[0] = tmpCoordinates[0];
 		coordinates[1] = tmpCoordinates[1];
 		coordinates[2] = tmpCoordinates[2];
-		if(!finite(coordinates[0]) or !finite(coordinates[1]) or !finite(coordinates[2])) break;
+		if(!std::isfinite(coordinates[0]) or !std::isfinite(coordinates[1]) or !std::isfinite(coordinates[2])) break;
 	}
 }
 
